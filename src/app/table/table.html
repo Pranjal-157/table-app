@@ -1,0 +1,54 @@
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>
+          Name
+          <input class="input-filed" type="text" [(ngModel)]="input_name" placeholder="Filter name" />
+        </th>
+        <th>
+          Skills
+          <input class="input-filed" type="text" [(ngModel)]="input_skills" placeholder="Filter skills" />
+        </th>
+        <th>
+          Experience
+          <input class="input-filed" type="text" [(ngModel)]="input_experience" placeholder="Filter experience" />
+        </th>
+        <th>
+          Status
+          <select [(ngModel)]="input_hired">
+            <option value="">All</option>
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Hired">Hired</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="
+          let data of tableData | filterpipe: {
+                name: input_name,
+                skills: input_skills,
+                experience: input_experience,
+                hired: input_hired
+              } | paginate: { itemsPerPage: 10, currentPage: page }
+        "
+      >
+        <td>{{ data.name }}</td>
+        <td>{{ data.skills }}</td>
+        <td>{{ data.experience }}</td>
+        <td>{{ data.hired }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination-container">
+  <pagination-controls
+    (pageChange)="page = $event"
+    class="pagination"
+  ></pagination-controls>
+</div>
